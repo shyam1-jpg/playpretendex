@@ -212,7 +212,7 @@ function start(d){
   const ro=new ResizeObserver(chart);ro.observe($("chart"));
 }
 // Paste the payment page address here to show the support button. Leave it empty to hide it.
-const SUPPORT_URL="";
+const SUPPORT_URL="https://buy.stripe.com/7sY4gy7f36LHg1C1IJ2oE00";
 if(SUPPORT_URL.startsWith("https://")){$("give").href=SUPPORT_URL;$("support").hidden=false}
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({D,f:Object.fromEntries(["co","amt","find","grp","paste"].map(i=>[i,$(i).value]))}));
