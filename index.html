@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en-GB"><head><meta charset="utf-8">
-<title>Pretendex</title>
+<title>Pretendex by Parslia</title>
 <meta name="description" content="Trade 20 AI companies with £10,000 of pretend money. Everyone gets the same market each week. Can you beat your friends?">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600&display=swap">
@@ -37,7 +37,7 @@ button{cursor:pointer;font-weight:600}:focus-visible{outline:3px solid var(--cor
 @media(max-width:820px){.desk{grid-template-columns:minmax(0,1fr)}}
 </style>
 <header class="band top"><div class="in">
-<div class="head"><div><h1>Pretendex</h1><p>You have £10,000 of pretend money. Pick a company, press Buy, then go to the next day. Can you beat the market?</p></div>
+<div class="head"><div><h1>Pretendex</h1><p style="font-weight:600;margin:4px 0 8px">by <a href="https://parslia.app" target="_blank" rel="noopener" style="color:inherit">Parslia</a></p><p>You have £10,000 of pretend money. Pick a company, press Buy, then go to the next day. Can you beat the market?</p></div>
 <div class="modes" role="group" aria-label="Choose a game"><button id="mWeek">Weekly challenge</button><button id="mFree">Practice game</button><button class="next" id="next">Go to next day</button></div></div>
 <div class="desk"><section aria-label="AI score">
 <div class="score"><span class="num" id="score"></span><span><b>AI score</b>, <span id="move"></span></span></div>
@@ -94,12 +94,13 @@ td:first-child,th:first-child{text-align:left}th{font-weight:600;color:var(--sof
 <div id="list"></div></div></section></main>
 
 <section class="band" id="support" hidden style="background:#e6f5c8;color:#0b2621"><div class="in row"><div><h2>Enjoying Pretendex?</h2>
-<p style="margin-top:10px">The game is free. If you like it, you can help pay for the website. This is a voluntary payment to the person who runs Pretendex. It does not change your score, give you a prize or buy any investment.</p></div>
+<p style="margin-top:10px">The game is free. If you like it, you can help pay for the website. This is a voluntary payment to Parslia, the maker of Pretendex. It does not change your score, give you a prize or buy any investment.</p></div>
 <a id="give" target="_blank" rel="noopener" style="background:#00463c;color:#fff;padding:12px 22px;border-radius:6px;font-weight:600;text-decoration:none">Support this game</a></div></section>
 
 <footer class="band top"><div class="in"><h2>How the game works</h2>
 <p style="margin-top:14px">Each trade costs a £1 fee. Press “Go to next day” to move prices. The weekly challenge lasts 20 days, gives everyone the same market and can be played once. A new one starts every Monday. The practice game has no end, and you can start it again at any time. In both, try to finish ahead of someone who bought all 20 companies equally and did nothing. Your game is saved in this browser only.</p>
-<p style="margin-top:14px">This is a learning game, not financial advice. No real money is used and nothing here can be bought. Pretendex is independent and has no link with the companies named.</p></div></footer>
+<p style="margin-top:14px">This is a learning game, not financial advice. No real money is used and nothing here can be bought. Pretendex is made by Parslia. It is independent and has no link with the companies in the game.</p>
+<p style="margin-top:14px"><a href="https://parslia.app" target="_blank" rel="noopener" style="color:inherit">Visit Parslia</a></p></div></footer>
 
 <script>
 {
@@ -200,7 +201,7 @@ function start(d){
   $("name").addEventListener("input",()=>{D.name=$("name").value;save();duel()});
   const put=async t=>{try{await navigator.clipboard.writeText(t);$("note").textContent="Copied. Paste it into a message to a friend."}catch{$("note").textContent="Could not copy. Copy this yourself: "+t}};
   $("copy").addEventListener("click",()=>put($("res").value));
-  $("invite").addEventListener("click",()=>put("Can you beat me at Pretendex? You get £10,000 of pretend money to trade AI companies for 20 days, and everyone gets the same market. Play here: https://playpretendex.com Then send me your result."));
+  $("invite").addEventListener("click",()=>put("Can you beat me at Pretendex, a free game by Parslia? You get £10,000 of pretend money to trade AI companies for 20 days, and everyone gets the same market. Play here: https://playpretendex.com Then send me your result."));
   document.querySelector(".quick").addEventListener("click",e=>{const a=e.target.dataset.a;if(!a)return;const o=S.own[$("co").value],v=a==="max"?Math.floor(Math.max(0,S.cash-1)*100)/100:a==="own"?(o?Math.ceil(o.n*S.p[$("co").value]*100)/100:0):+a;$("amt").value=v;say(v?`Amount set to ${gbp(v)}. Now press ${a==="own"?"Sell":"Buy or Sell"}.`:a==="own"?"You do not own any of this company yet.":"You have no cash left.")});
   $("add").addEventListener("click",()=>{let k=0,old=0;
     for(const m of $("paste").value.matchAll(/(?:AI Market|Pretendex) challenge (\d+): (.{1,40}?) finished on £([\d,]+\.\d\d)/g)){if(+m[1]!==WEEK){old++;continue}
