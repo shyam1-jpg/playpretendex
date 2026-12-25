@@ -93,6 +93,10 @@ td:first-child,th:first-child{text-align:left}th{font-weight:600;color:var(--sof
 <div class="tools"><input id="find" type="search" placeholder="Search companies" aria-label="Search companies"><select id="grp" aria-label="Type of company"></select></div>
 <div id="list"></div></div></section></main>
 
+<section class="band" id="support" hidden style="background:#e6f5c8;color:#0b2621"><div class="in row"><div><h2>Enjoying Pretendex?</h2>
+<p style="margin-top:10px">The game is free. If you like it, you can help pay for the website. This is a voluntary payment to the person who runs Pretendex. It does not change your score, give you a prize or buy any investment.</p></div>
+<a id="give" target="_blank" rel="noopener" style="background:#00463c;color:#fff;padding:12px 22px;border-radius:6px;font-weight:600;text-decoration:none">Support this game</a></div></section>
+
 <footer class="band top"><div class="in"><h2>How the game works</h2>
 <p style="margin-top:14px">Each trade costs a £1 fee. Press “Go to next day” to move prices. The weekly challenge lasts 20 days, gives everyone the same market and can be played once. A new one starts every Monday. The practice game has no end, and you can start it again at any time. In both, try to finish ahead of someone who bought all 20 companies equally and did nothing. Your game is saved in this browser only.</p>
 <p style="margin-top:14px">This is a learning game, not financial advice. No real money is used and nothing here can be bought. Pretendex is independent and has no link with the companies named.</p></div></footer>
@@ -206,6 +210,9 @@ function start(d){
   $("board").addEventListener("click",e=>{const b=e.target.closest("[data-x]");if(b){D.pals=D.pals.filter(x=>x.n!==b.dataset.x);save();duel()}});
   const ro=new ResizeObserver(chart);ro.observe($("chart"));
 }
+// Paste the payment page address here to show the support button. Leave it empty to hide it.
+const SUPPORT_URL="";
+if(SUPPORT_URL.startsWith("https://")){$("give").href=SUPPORT_URL;$("support").hidden=false}
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({D,f:Object.fromEntries(["co","amt","find","grp","paste"].map(i=>[i,$(i).value]))}));
 hot?.ready?hot.ready(start):start(hot?.data??{});
